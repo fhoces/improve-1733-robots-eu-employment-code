@@ -1,0 +1,280 @@
+{
+ "_note": "Every open choice of the paper, with its place. Defaults as in log/frozen.txt. Change a value to run a variant.",
+ "countries": {
+  "value": [
+   "DE",
+   "FR",
+   "IT",
+   "ES",
+   "FI",
+   "SE"
+  ],
+  "where": "p. 12: six countries"
+ },
+ "north_countries": {
+  "value": [
+   "DE",
+   "FR",
+   "FI",
+   "SE"
+  ],
+  "where": "p. 10: North dummy"
+ },
+ "instrument_countries": {
+  "value": [
+   "UK",
+   "DK"
+  ],
+  "where": "p. 11"
+ },
+ "years": {
+  "value": [
+   1995,
+   2007
+  ],
+  "where": "equation 5, p. 12"
+ },
+ "denominator_year": {
+  "value": 1990,
+  "where": "equation 5, p. 12"
+ },
+ "ifr_industries": {
+  "value": [
+   "A-B",
+   "C",
+   "10-12",
+   "13-15",
+   "16",
+   "17-18",
+   "19-22",
+   "23",
+   "24",
+   "25",
+   "28",
+   "26-27",
+   "29",
+   "30",
+   "91",
+   "D-E",
+   "F",
+   "90"
+  ],
+  "where": "footnote 12, p. 12"
+ },
+ "ifr_unspecified_code": {
+  "value": "99",
+  "where": "p. 12: about 30 percent unclassified, allocated in proportion"
+ },
+ "robots_measure": {
+  "value": "operational_stock",
+  "where": "equation 5 says number of robots; open (stock as in Acemoglu and Restrepo)"
+ },
+ "region_total_employment": {
+  "value": "lfs",
+  "where": "equation 5 denominator emp_r,1995; source not stated. Options: lfs, sbs"
+ },
+ "emp_1990_source": {
+  "value": "euklems",
+  "where": "equation 5 emp_j,1990; source not stated"
+ },
+ "ukdk_combine": {
+  "value": "pooled",
+  "where": "p. 11; options: pooled (sum robots and employment of the two), mean_density"
+ },
+ "ukdk_factor": {
+  "value": 3.6,
+  "where": "p. 11 and footnote 10; a number, or \"fitted\" to minimise the sum of absolute deviations of sectoral densities 1995-2007"
+ },
+ "age_groups": {
+  "value": {
+   "15-24": [
+    17,
+    22
+   ],
+   "25-54": [
+    27,
+    32,
+    37,
+    42,
+    47,
+    52
+   ],
+   "55+": [
+    57,
+    62,
+    67,
+    72,
+    77
+   ]
+  },
+  "where": "Figure 14a axis labels; LFS AGE codes are 5-year bands coded by their middle"
+ },
+ "education_codes": {
+  "value": [
+   "L",
+   "M",
+   "H"
+  ],
+  "where": "p. 18"
+ },
+ "employed_ilostat": {
+  "value": [
+   1
+  ],
+  "where": "footnote 15, ILO definition"
+ },
+ "lfs_weighted": {
+  "value": true,
+  "where": "not stated; COEFF is the LFS weight"
+ },
+ "cell_min_n": {
+  "value": 1,
+  "where": "not stated: 2,088 possible cells, 1,382 used in Table 2 column 1"
+ },
+ "german_adjust": {
+  "value": "none",
+  "where": "footnote 16; options: total_ratio, none"
+ },
+ "german_eurostat_years": {
+  "value": {
+   "1995": 1999,
+   "2007": 2007
+  },
+  "where": "footnote 16"
+ },
+ "education_share_base": {
+  "value": "population",
+  "where": "Table 1 and p. 15 say population; p. 10 says employed. Options: population, employed"
+ },
+ "manufacturing_nace": {
+  "value": [
+   "D"
+  ],
+  "where": "p. 14: share of workers in manufacturing; NACE Rev. 1.1 section D"
+ },
+ "working_age_codes": {
+  "value": [
+   17,
+   22,
+   27,
+   32,
+   37,
+   42,
+   47,
+   52,
+   57,
+   62
+  ],
+  "where": "Table 1: working age population share, 15-64"
+ },
+ "import_measure": {
+  "value": "bdvr",
+  "where": "p. 14: value share of Bloom, Draca and Van Reenen; options: bdvr (partner over world imports of the industry), partner_share (industry share of all imports from the partner)"
+ },
+ "import_partners": {
+  "value": {
+   "china": "CHN",
+   "us": "USA",
+   "world": "WLD"
+  },
+  "where": "p. 14"
+ },
+ "iso3_to_iso2": {
+  "value": {
+   "DEU": "DE",
+   "FRA": "FR",
+   "ITA": "IT",
+   "ESP": "ES",
+   "FIN": "FI",
+   "SWE": "SE",
+   "GBR": "UK",
+   "DNK": "DK"
+  },
+  "where": "codes"
+ },
+ "klems_country": {
+  "value": {
+   "GER": "DE",
+   "FRA": "FR",
+   "ITA": "IT",
+   "ESP": "ES",
+   "FIN": "FI",
+   "SWE": "SE",
+   "UK": "UK",
+   "DNK": "DK"
+  },
+  "where": "EU KLEMS 2009 country codes"
+ },
+ "klems_ict_vars": {
+  "value": [
+   "K_IT",
+   "K_CT"
+  ],
+  "where": "p. 13: computer hardware and telecommunication equipment"
+ },
+ "sek_per_eur_2010": {
+  "value": 9.5373,
+  "where": "footnote 18: 2010 ECB reference rate (annual average)"
+ },
+ "ict_currency": {
+  "value": {
+   "SE": "SEK"
+  },
+  "where": "footnote 18"
+ },
+ "epl_series": {
+  "value": "EPRC_V1",
+  "where": "p. 11: regular contracts; version not stated"
+ },
+ "epl_level_year": {
+  "value": 1990,
+  "where": "Table 2 column 7"
+ },
+ "epl_change_years": {
+  "value": [
+   1985,
+   2007
+  ],
+  "where": "Table 2 column 8"
+ },
+ "occupation_index_weighting": {
+  "value": "employment_weighted_mean",
+  "where": "p. 14: (weighted) regional indices"
+ },
+ "regression_weights": {
+  "value": "none",
+  "where": "not stated; options: none, pop1995"
+ },
+ "cell_fixed_effects": {
+  "value": false,
+  "where": "equation 3 prints none"
+ },
+ "cluster": {
+  "value": "country",
+  "where": "p. 10"
+ },
+ "bootstrap_reps": {
+  "value": 99,
+  "where": "p. 10"
+ },
+ "bootstrap_seed": {
+  "value": 20180418,
+  "where": "ours"
+ },
+ "wre_level": {
+  "value": 0.9,
+  "where": "Table 2 note"
+ },
+ "lfs_region_level": {
+  "value": {},
+  "where": "p. 13: Germany only country level in 1995 and NUTS1 in 2007; LFS REGION is 2 characters after the country code (our reading of the user guide; check on access)"
+ },
+ "lfs_coeff_unit_persons": {
+  "value": 1000,
+  "where": "EU-LFS COEFF in thousands of persons (our reading; check on access)"
+ },
+ "exclude_regions": {
+  "value": [],
+  "where": "which 116 regions is not stated; list NUTS2 codes to leave out"
+ }
+}

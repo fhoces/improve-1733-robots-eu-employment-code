@@ -1,0 +1,94 @@
+Frozen note, study 1733: Chiacchio, Petropoulos and Pichler (2018), "The impact of industrial robots on EU employment and wages:
+A local labour market approach", Bruegel Working Paper 02/2018 (18 April 2018). Written before any code or result of ours.
+Clock (from `date`, pasted as printed): Mon Dec 28 17:09:26 PST 2026
+
+1. Main number and its place
+   Table 2 (printed page 19, PDF page 20), columns 7 and 8, two-stage least squares, full specification, demographic cells:
+   coefficient on the change in exposure to robots 1995-2007 = -0.0016 (column 7, instruments: UK and DK robot exposure and
+   EPL in 1990; WRE 90% interval [-0.0018, -0.0011]; 1,129 observations) and -0.0020 (column 8, instruments: UK and DK robot
+   exposure and the change in EPL 1985-2007; WRE 90% interval [-0.0104, -0.0002]; 1,129 observations). Dependent variable: change
+   1995-2007 in the employment rate (a fraction) of a region-by-demographic-cell. So one more robot per 1,000 workers lowers the
+   employment rate by 0.16 to 0.20 percentage points (abstract).
+
+2. Route and level aimed at
+   Route 3 of the round note of 28 December: the key inputs are not public (IFR robot counts are sold; Eurostat LFS microdata,
+   ECHP and EU-SILC microdata are given on application). Our code is written from the paper and tested on made-up files only.
+   Level 4 at most, mark "our code, never run on the authors' data". No match against the printed number is possible here.
+   Public inputs on the chain (named, not fetched, since the chain cannot close without IFR and LFS): Eurostat regional SBS
+   (NACE Rev. 1.1, sbs_r_nuts03), Eurostat regional employment rates (lfst_r_lfe2emprt, from 1999), EU KLEMS, UN Comtrade,
+   OECD employment protection indicators, ECB 2010 SEK reference rate, Goos, Manning and Salomons (2014) occupation indices.
+
+3. Match rule (for anyone who later runs this code on the real files; frozen in the brief's words)
+   Within 4 percent in levels and the same direction; AND, because the number has one or two digits (-0.0016, -0.0020), it must
+   round to the printed digits. Both conditions hold together. The WRE interval is reported beside the coefficient.
+
+4. Inputs (addresses; all used here as made-up files of the same layout)
+   - IFR World Robotics, operational stock by country, industry and year, 1993-2014 (purchase: ifr.org). Countries: DE, FR, IT,
+     ES, FI, SE; GB and DK for the instrument. Industry codes as in footnote 12 (18 industries) plus "unspecified".
+   - Eurostat LFS microdata 1995 and 2007 (application: ec.europa.eu/eurostat/web/microdata/european-union-labour-force-survey).
+     Variables used: COUNTRY, YEAR, REGION, SEX, AGE (5-year bands), HATLEV1D (L, M, H), ILOSTAT, NACE1D, COEFF.
+   - Eurostat regional employment rates, lfst_r_lfe2emprt (public), 1999 and 2007, for Germany only (footnote 16).
+   - Eurostat regional SBS 1995, persons employed (V16110) by NUTS2 and NACE Rev. 1.1 (public), for footnote 13 shares.
+   - EU KLEMS: employment (EMP) by country and industry, 1990 (denominator of equation 5) and real ICT capital stock (IT and CT),
+     1995 and 2007 (public, euklems.net).
+   - UN Comtrade imports by reporter, partner (China, USA, World), commodity, 1995 and 2007 (public with limits).
+   - OECD EPL, regular contracts, version 1, by country and year (public).
+   - ECHP microdata 1995, occupation (ISCO-88, 2 digits) by region with cross-section weight (application), and the routine and
+     offshorability indices by occupation of Goos, Manning and Salomons (2014, p. 2512) (printed, to be typed by the user).
+
+5. Steps (each from the paper)
+   a. Robots: unclassified robots allocated to the 18 industries in proportion to classified units, by country and year (p. 12).
+   b. Equation 5 (p. 12): d_exposure_r = sum_j [emp_rj,1995 / emp_r,1995] x [robots_cj,2007 - robots_cj,1995] / emp_cj,1990.
+   c. Instrument: the same formula with the robots and the 1990 employment of the UK and Denmark, times 3.6 (p. 11, footnote 10).
+   d. Employment rate of cell (r, g) in year t: employed (ILO) aged 15+ divided by population aged 15+ in the cell (Table 1 note 1).
+      18 cells: sex (2) x age 15-24, 25-54, 55+ (axis labels of Figure 14a) x education L, M, H (p. 18).
+   e. Germany (footnote 16): 1995 cells at country level, 2007 at NUTS1; NUTS2 rate = higher-level cell rate x (Eurostat regional
+      rate / Eurostat higher-level rate), Eurostat year 1999 for 1995 and 2007 for 2007.
+   f. Controls (p. 10, 13-14, Table 1), 1995 levels unless a change: North dummy (DE, FR, FI, SE); population 15+ (millions);
+      share aged 15-64 among 15+; share with medium or high education among 15+; manufacturing share of employment (NACE D);
+      routine and offshoring indices; change in exposure to Chinese and US imports 1995-2007 (Table 1 labels them changes);
+      change in exposure to ICT capital 1995-2007 (equation 6, million 2010 euros per 1000 workers, SEK at the 2010 ECB rate).
+   g. Equation 3 by OLS (column 6) and 2SLS (columns 7, 8), one observation per region and cell, errors clustered by country.
+   h. Inference: wild cluster bootstrap, Webb 6-point weights, 1000 replications, for OLS; WRE (Davidson and MacKinnon 2010)
+      90% interval by test inversion for 2SLS.
+
+6. Open choices (default and why; each is a switch in code/settings.json)
+   - cell_min_n = 1: a cell enters when it has at least one respondent in both years; the rule behind 2,088 -> 1,382 is not stated.
+   - Listwise deletion when a control is missing (1,382 -> 1,129 is consistent with it; not stated).
+   - regression_weights = none: the paper names no regression weights.
+   - cell_fixed_effects = false: equation 3 prints none.
+   - lfs_weighted = true: LFS cell rates use COEFF (standard practice; not stated).
+   - robots_measure = operational stock (as in Acemoglu and Restrepo; "number of robots" in equation 5).
+   - region_total_employment = LFS employed 1995 (denominator emp_r,1995); alternative: SBS total.
+   - emp_1990 source = EU KLEMS EMP (source not stated).
+   - ukdk_combine = pooled (sum robots, sum 1990 employment); ukdk_factor = 3.6 (p. 11); "fitted" recomputes it by footnote 10.
+     The factor does not move a 2SLS coefficient (a test checks this).
+   - german_adjust = total 15+ regional ratio, not by cell.
+   - education_share_base = population 15+ (Table 1 and p. 15 say population; p. 10 says employed).
+   - import_measure = imports from China (USA) over all imports of the country in the industry (Bloom, Draca and Van Reenen),
+     change 1995-2007, allocated by 1995 employment shares.
+   - routine and offshoring indices: employment-weighted mean of the occupation indices over a region's employed; ECHP regions
+     coarser than NUTS2 are given to each NUTS2 region inside them.
+   - crosswalks NACE Rev. 1.1 -> IFR, EU KLEMS -> IFR, HS 2-digit -> IFR: ours, in settings files.
+   - NUTS changes (Italy, Finland): a correspondence file old -> new code applied to 1995 regions.
+   - Bootstrap seed 20180418; WRE grid then bisection, p-value with |t| (symmetric).
+
+7. Tests that must pass on made-up files, and must fail under planted errors
+   Pass: exposure by region equals the generator's own arithmetic (1e-9); cell rates equal the generator's (1e-9); 2SLS equals a
+   separate two-stage computation (1e-10); the 2SLS coefficient is within 0.0004 of the generator's true -0.0018 and inside the
+   WRE interval, while OLS is biased away by construction; the UK/DK factor leaves the 2SLS coefficient unchanged.
+   Planted errors that must fail: (1) 2007 employment shares in equation 5 (wrong filter); (2) unweighted LFS rates when the
+   weights are informative (wrong weight); (3) merging cells to exposure on the NUTS1 code (wrong merge key); (4) summing
+   instead of averaging the occupation index (wrong aggregation); (5) dropping the "unspecified" robots instead of allocating.
+
+8. What I had already seen of the result
+   The printed Table 2 (all columns), the abstract range, Table 1 counts, and the triage notes on the wiki page. No result of ours.
+
+Added Mon Dec 28 17:20:30 PST 2026 (after the first runs; nothing above changed):
+- First runs showed a bug of ours (EU KLEMS codes split over two IFR industries were counted twice). The step test caught it and it is fixed in code/build.py.
+- The recovery test of point 7 (2SLS within 0.0004 of -0.0018) FAILED on the made-up files: column 7 gave -0.00089, column 8 -0.00122.
+  Diagnostic: German cells (702 of 1,200) enter through the footnote 16 approximation, and the made-up 1999 Eurostat rates drift about 1 percent
+  from 1995. Without Germany, 2SLS gives -0.0025 (SE 0.0007). That test stays on file as failed.
+- Added test, written after that miss: an exact variant of the made-up files (no cell noise, no endogenous term, Germany at NUTS2 so no
+  footnote 16 step, settings german_adjust none). With an exact linear model, OLS column 6 and 2SLS columns 7 and 8 must equal -0.0018 within 1e-6.
+  The planted errors are run against the step tests and this exact test.

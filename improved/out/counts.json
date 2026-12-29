@@ -1,0 +1,25 @@
+{
+ "regions": 116,
+ "possible_cells": 2088,
+ "cells_with_outcome": 1393,
+ "regions_with_exposure": 113,
+ "ukdk_factor": 3.6,
+ "cells_by_column": {
+  "1": 1363,
+  "2": 1363,
+  "3": 1363,
+  "4": 1363,
+  "5": 1363,
+  "6": 1200,
+  "7": 1200,
+  "8": 1200
+ },
+ "countries": [
+  "DE",
+  "ES",
+  "FI",
+  "FR",
+  "IT",
+  "SE"
+ ]
+}

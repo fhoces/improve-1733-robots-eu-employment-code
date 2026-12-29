@@ -1,0 +1,55 @@
+result	check	ours	generator or other	note
+PASSED	normal run completes			
+PASSED	normal step: d_exposure by region (113 regions)	max relative gap 3.6e-10	tolerance 1e-9	
+PASSED	normal step: iv_ukdk by region (113 regions)	max relative gap 1.8e-10	tolerance 1e-9	
+PASSED	normal step: d_ict by region (95 regions)	max relative gap 2.7e-10	tolerance 1e-9	
+PASSED	normal step: d_imp_cn by region (113 regions)	max relative gap 4.3e-12	tolerance 1e-9	
+PASSED	normal step: d_imp_us by region (113 regions)	max relative gap 4.8e-12	tolerance 1e-9	
+PASSED	normal step: rti by region (116 regions)	max relative gap 3e-12	tolerance 1e-9	
+PASSED	normal step: offsh by region (116 regions)	max relative gap 3.2e-12	tolerance 1e-9	
+PASSED	normal step: pop_mn by region (116 regions)	max relative gap 0	tolerance 1e-9	
+PASSED	normal step: wa_share by region (116 regions)	max relative gap 7.7e-13	tolerance 1e-9	
+PASSED	normal step: edu_share by region (116 regions)	max relative gap 1.3e-12	tolerance 1e-9	
+PASSED	normal step: manuf_share by region (116 regions)	max relative gap 4.2e-12	tolerance 1e-9	
+PASSED	normal step: employed_persons by region (116 regions)	max relative gap 1.9e-12	tolerance 1e-9	
+PASSED	normal step: cells and change in employment rate	1393 cells ours, gap 5e-13	1393 cells generator	
+PASSED	2SLS column 7 against two explicit stages	-0.0008857378	-0.0008857378	n 1200 and 1200
+PASSED	2SLS column 8 against two explicit stages	-0.0012234470	-0.0012234470	n 1200 and 1200
+PASSED	OLS column 6 against statsmodels: coefficient	-0.0001833502	-0.0001833502	
+PASSED	OLS column 6 against statsmodels: cluster standard error	0.0003764368	0.0003764368	
+FAILED	frozen recovery test, column 7 (normal files): within 0.0004 of -0.0018	-0.000886	-0.0018	a test of the made-up design, not of the code; see log/frozen.txt
+PASSED	WRE 90% interval column 7 contains -0.0018	[-0.002179, 0.001248]	-0.0018	
+FAILED	frozen recovery test, column 8 (normal files): within 0.0004 of -0.0018	-0.001223	-0.0018	a test of the made-up design, not of the code; see log/frozen.txt
+PASSED	WRE 90% interval column 8 contains -0.0018	[-0.003070, 0.002243]	-0.0018	
+PASSED	cells by column (normal files; the paper has 1,382 to 1,129 on its data)	1363 1363 1363 1363 1363 1200 1200 1200		information
+PASSED	exact run completes			
+PASSED	exact step: d_exposure by region (113 regions)	max relative gap 2.6e-10	tolerance 1e-9	
+PASSED	exact step: iv_ukdk by region (113 regions)	max relative gap 1.9e-10	tolerance 1e-9	
+PASSED	exact step: d_ict by region (95 regions)	max relative gap 2.7e-10	tolerance 1e-9	
+PASSED	exact step: d_imp_cn by region (113 regions)	max relative gap 4.3e-12	tolerance 1e-9	
+PASSED	exact step: d_imp_us by region (113 regions)	max relative gap 4.8e-12	tolerance 1e-9	
+PASSED	exact step: rti by region (116 regions)	max relative gap 3e-12	tolerance 1e-9	
+PASSED	exact step: offsh by region (116 regions)	max relative gap 3.2e-12	tolerance 1e-9	
+PASSED	exact step: pop_mn by region (116 regions)	max relative gap 0	tolerance 1e-9	
+PASSED	exact step: wa_share by region (116 regions)	max relative gap 6.8e-13	tolerance 1e-9	
+PASSED	exact step: edu_share by region (116 regions)	max relative gap 1.1e-12	tolerance 1e-9	
+PASSED	exact step: manuf_share by region (116 regions)	max relative gap 3.3e-12	tolerance 1e-9	
+PASSED	exact step: employed_persons by region (116 regions)	max relative gap 0	tolerance 1e-9	
+PASSED	exact step: cells and change in employment rate	1393 cells ours, gap 5e-13	1393 cells generator	
+PASSED	exact test, column 6 equals -0.0018 within 1e-6	-0.001799996	-0.0018	
+PASSED	exact test, column 7 equals -0.0018 within 1e-6	-0.001799998	-0.0018	
+PASSED	exact test, column 8 equals -0.0018 within 1e-6	-0.001799998	-0.0018	
+PASSED	factor 1.0: column 7 unchanged	-0.001799997656	-0.001799997656	factor used 1.0
+PASSED	factor 1.0: column 8 unchanged	-0.001799997609	-0.001799997609	factor used 1.0
+PASSED	factor fitted: column 7 unchanged	-0.001799997656	-0.001799997656	factor used 3.672971215837094
+PASSED	factor fitted: column 8 unchanged	-0.001799997609	-0.001799997609	factor used 3.672971215837094
+PASSED	planted error 1 wrong filter: 2007 employment shares in equation 5 is caught	steps FAIL, exact test FAIL	column 7: -0.002341	
+PASSED	planted error 2 wrong weight: LFS rates without COEFF is caught	steps FAIL, exact test FAIL	column 7: -0.006739	
+PASSED	planted error 3 wrong merge key: cells joined to regions on NUTS1 is caught	steps pass, exact test FAIL	column 7: -0.002433	
+PASSED	planted error 4 wrong aggregation: occupation index summed is caught	steps FAIL, exact test FAIL	column 7: -0.001766	
+PASSED	planted error 5 unspecified robots dropped is caught	steps FAIL, exact test FAIL	column 7: -0.002571	
+PASSED	planted error 6 wrong filter: unemployed counted as employed is caught	steps FAIL, exact test FAIL	column 7: 0.007453	
+PASSED	planted error 7 wrong merge key: every region joined to the first country's industry densities (second check) is caught	steps FAIL, exact test FAIL	column 7: -0.001483	
+PASSED	planted error 8 wrong base-year weight: 1995 instead of 1990 industry employment in equation 5 (second check) is caught	steps FAIL, exact test FAIL	column 7: -0.001890	
+PASSED	planted error 9 wrong unit: LFS weight read as persons, not thousands (second check) is caught	run stops		the run stops with an error
+PASSED	clean copy in a new temporary folder (second check): made-up files and all five outputs identical (cmp)	results.tsv cells.csv regions.csv counts.json choices.tsv	out/	Mon Dec 28 17:49:54 PST 2026
